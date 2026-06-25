@@ -10,7 +10,7 @@ PALETTE = ["#7C5CFC", "#20C997", "#FFB454", "#F06595", "#4DABF7", "#845EF7"]
 def _clean(value: Any) -> Any:
     if value is None or (isinstance(value, float) and (math.isnan(value) or math.isinf(value))):
         return None
-    if isinstance(value, (np.integer, np.floating)):
+    if isinstance(value, np.integer | np.floating):
         return _clean(value.item())
     if isinstance(value, pd.Timestamp):
         return value.isoformat()
