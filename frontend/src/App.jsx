@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createElement, useCallback, useEffect, useRef, useState } from "react";
 import Plot from "react-plotly.js";
 import {
   Activity,
@@ -281,11 +281,11 @@ function UploadPanel({ onResult }) {
   );
 }
 
-function Metric({ icon: IconComponent, label, value, detail, tone }) {
+function Metric({ icon, label, value, detail, tone }) {
   return (
     <div className={`metric ${tone || ""}`}>
       <span className="metric-icon">
-        <IconComponent />
+        {createElement(icon)}
       </span>
       <div>
         <small>{label}</small>
@@ -296,11 +296,11 @@ function Metric({ icon: IconComponent, label, value, detail, tone }) {
   );
 }
 
-function InsightList({ icon: IconComponent, title, items, numbered }) {
+function InsightList({ icon, title, items, numbered }) {
   return (
     <div className="insight-block">
       <h3>
-        <IconComponent /> {title}
+        {createElement(icon)} {title}
       </h3>
       <div className="insight-items">
         {items.map((item, index) => (
