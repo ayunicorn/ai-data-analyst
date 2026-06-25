@@ -54,7 +54,7 @@ async def create_analysis(
     except CsvValidationError as exc:
         logger.warning(
             "csv_validation_failed",
-            extra={"filename": Path(file.filename or "unknown").name, "reason": str(exc)},
+            extra={"uploaded_filename": Path(file.filename or "unknown").name, "reason": str(exc)},
         )
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
@@ -66,7 +66,7 @@ async def create_analysis(
         "analysis_started",
         extra={
             "analysis_id": analysis_id,
-            "filename": validated.filename,
+            "uploaded_filename": validated.filename,
             "rows": len(validated.dataframe),
             "columns": len(validated.dataframe.columns),
             "encoding": validated.encoding,
